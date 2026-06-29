@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>漢語補語 종합 정리</title>
+<style>
+  :root{
+    --mint:#5FBDB0; --mint-light:#DCF1EE;
+    --coral:#F2876B; --coral-light:#FCE3DA;
+    --gold:#E8B65A; --gold-light:#FBF0DC;
+    --ivory:#FFFBF4; --ink:#3B3A36; --muted:#8A8474;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:"Noto Sans KR","Noto Sans TC",-apple-system,sans-serif; background:var(--ivory); color:var(--ink); line-height:1.65; }
+  header{ padding:42px 24px 28px; text-align:center; position:relative; overflow:hidden; }
+  header::before{ content:""; position:absolute; top:-90px; right:-60px; width:240px; height:240px; background:var(--mint-light); border-radius:50%; }
+  header::after{ content:""; position:absolute; bottom:-110px; left:-60px; width:200px; height:200px; background:var(--coral-light); border-radius:50%; }
+  header h1{ font-size:38px; margin:0; color:var(--mint); position:relative; z-index:1; }
+  header p{ font-size:15px; color:var(--muted); margin-top:6px; position:relative; z-index:1; }
+  .tabs{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:22px auto 0; max-width:980px; position:relative; z-index:1; }
+  .tab{ padding:8px 14px; border-radius:18px; background:#fff; border:2px solid var(--mint-light); cursor:pointer; font-size:13px; font-weight:700; color:var(--ink); transition:.2s; }
+  .tab.active{ background:var(--mint); color:#fff; border-color:var(--mint); }
+  main{ max-width:980px; margin:0 auto; padding:20px 20px 80px; }
+  section{ display:none; }
+  section.active{ display:block; animation:fade .3s; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  h2{ font-size:24px; margin:0 0 4px; }
+  .sub{ color:var(--muted); font-size:13.5px; margin-bottom:18px; }
+  .card{ background:#fff; border-radius:14px; padding:18px 20px; margin-bottom:14px; box-shadow:0 4px 14px rgba(176,139,90,.10); }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .tag{ display:inline-block; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:10px; color:#fff; margin-bottom:8px; }
+  table{ width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; margin-bottom:14px; }
+  th,td{ padding:11px 13px; text-align:left; font-size:13.5px; border-bottom:1px solid #F1E9DB; }
+  th{ background:var(--mint); color:#fff; font-size:12.5px; }
+  tr:last-child td{ border-bottom:none; }
+  .callout{ background:var(--coral-light); border-radius:12px; padding:14px 18px; font-size:13.5px; margin-top:8px; }
+  .callout.mint{ background:var(--mint-light); }
+  .callout.gold{ background:var(--gold-light); }
+  .callout b{ color:var(--coral); }
+  .callout.mint b{ color:var(--mint); }
+  .callout.gold b{ color:#8A6A1E; }
+  .ex-card{ background:#fff; border-radius:14px; padding:14px 16px; cursor:pointer; box-shadow:0 3px 10px rgba(176,139,90,.08); border:2px solid transparent; transition:.2s; }
+  .ex-card:hover{ border-color:var(--mint-light); }
+  .ex-card .pinyin, .ex-card .meaning{ display:none; }
+  .ex-card.open .pinyin, .ex-card.open .meaning{ display:block; }
+  .ex-card .hint{ font-size:11px; color:#C8C0AC; margin-top:4px; }
+  .ex-card.open .hint{ display:none; }
+  .hanzi{ font-size:16px; font-weight:700; }
+  .pinyin{ color:var(--mint); font-style:italic; font-size:13px; margin-top:2px; }
+  .meaning{ color:var(--muted); font-size:13px; margin-top:4px; }
+  .six-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
+  @media (max-width:640px){ .six-grid{ grid-template-columns:repeat(2,1fr); } }
+  .six-box{ border-radius:20px; padding:14px; text-align:center; color:#fff; font-weight:700; font-size:14px; cursor:pointer; transition:.15s; }
+  .six-box:hover{ transform:translateY(-2px); }
+  .ref-list{ background:#2E4A45; color:#F2EEE3; border-radius:14px; padding:20px 22px; font-size:12.5px; }
+  .ref-list li{ margin-bottom:8px; }
+  .quiz-box{ background:#fff; border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(176,139,90,.10); }
+  .quiz-q{ font-size:15px; font-weight:700; margin-bottom:12px; }
+  .quiz-opts{ display:flex; gap:8px; flex-wrap:wrap; }
+  .opt-btn{ padding:9px 14px; border-radius:10px; border:2px solid var(--mint-light); background:#fff; cursor:pointer; font-size:13px; font-weight:700; }
+  .opt-btn.correct{ background:var(--mint); color:#fff; border-color:var(--mint); }
+  .opt-btn.wrong{ background:var(--coral); color:#fff; border-color:var(--coral); }
+  .quiz-feedback{ margin-top:10px; font-size:13px; min-height:18px; font-weight:700; }
+  .quiz-feedback.ok{ color:var(--mint); }
+  .quiz-feedback.no{ color:var(--coral); }
+  .nav-btns{ display:flex; justify-content:space-between; margin-top:16px; }
+  .nav-btns button{ background:var(--gold); border:none; color:#fff; font-weight:700; padding:8px 14px; border-radius:10px; cursor:pointer; font-size:12.5px; }
+  footer{ text-align:center; padding:26px; color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>漢語補語</h1>
+  <p>결과·정도·정태·가능·수량·추향보어 종합 정리 — 최신 학술논문 기반 (학위논문 제외)</p>
+  <div class="tabs" id="tabBar">
+    <div class="tab active" data-tab="t0">개념·분류</div>
+    <div class="tab" data-tab="t1">결과보어</div>
+    <div class="tab" data-tab="t2">정도보어</div>
+    <div class="tab" data-tab="t3">정태보어</div>
+    <div class="tab" data-tab="t4">가능보어</div>
+    <div class="tab" data-tab="t5">수량·추향</div>
+    <div class="tab" data-tab="t6">조사/조동사</div>
+    <div class="tab" data-tab="t7">예외</div>
+    <div class="tab" data-tab="t8">퀴즈</div>
+    <div class="tab" data-tab="t9">참고문헌</div>
+  </div>
+</header>
+
+<main>
+
+  <section id="t0" class="active">
+    <h2>補語(보어)란?</h2>
+    <p class="sub">술어(동사·형용사) 뒤에서 동작의 결과·정도·방향·수량·가능성을 보충 설명하는 문장 성분</p>
+    <div class="card">
+      <b>구조:</b> 述語(동사/형용사) + [得] + 補語<br>
+      <span style="color:var(--muted); font-size:13px;">「得」는 정태·정도·가능보어를 잇는 매개 조사. 결과·방향·수량보어는 술어에 직접 결합.</span>
+    </div>
+    <p style="font-weight:700; margin-top:18px;">漢語의 補語는 6가지로 분류된다 — 클릭해서 해당 탭으로 이동</p>
+    <div class="six-grid">
+      <div class="six-box" style="background:var(--coral)" data-go="t1">結果補語<br><span style="font-size:11px; font-weight:400;">결과보어</span></div>
+      <div class="six-box" style="background:var(--gold)" data-go="t2">程度補語<br><span style="font-size:11px; font-weight:400;">정도보어</span></div>
+      <div class="six-box" style="background:var(--mint)" data-go="t3">情態補語<br><span style="font-size:11px; font-weight:400;">정태보어</span></div>
+      <div class="six-box" style="background:var(--coral)" data-go="t4">可能補語<br><span style="font-size:11px; font-weight:400;">가능보어</span></div>
+      <div class="six-box" style="background:var(--gold)" data-go="t5">數量補語<br><span style="font-size:11px; font-weight:400;">수량보어</span></div>
+      <div class="six-box" style="background:var(--mint)" data-go="t5">趨向補語<br><span style="font-size:11px; font-weight:400;">추향보어</span></div>
+    </div>
+  </section>
+
+  <section id="t1">
+    <h2>結果補語 (결과보어)</h2>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag" style="background:var(--coral)">형식</span>
+        <div class="hanzi">動詞 + 形容詞/動詞</div>
+        <p class="meaning" style="display:block">得 없이 직접 결합 — 聽懂、洗乾淨、打破、寫完</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--mint)">부정형</span>
+        <div class="hanzi">沒 + 動詞 + 結果補語</div>
+        <p class="meaning" style="display:block">沒聽懂、沒寫完 — "不"는 가정·조건문에서만 사용</p>
+      </div>
+    </div>
+    <div class="callout mint">
+      <b>결과보어 ↔ 가능보어:</b> 결과보어 사이에 得/不을 끼우면 가능보어로 전환됨 → 聽懂(결과) → 聽得懂/聽不懂(가능)
+    </div>
+  </section>
+
+  <section id="t2">
+    <h2>程度補語 (정도보어)</h2>
+    <div class="card">
+      <span class="tag" style="background:var(--gold)">형식</span>
+      <div class="hanzi">形容詞 + 得 + 很  /  형용사 + 極了·死了·壞了·透了·要命·不行</div>
+      <p class="meaning" style="display:block">好得很、累死了、緊張得要命、愛得不行、笑得不能再笑了</p>
+    </div>
+    <div class="callout gold">
+      <b>최신 연구 (2021–2024)</b><br><br>
+      <b>宋文辉(2021, 世界漢語教學):</b> 정도·정태보어 속 "得"는 이미 내부 표지 기능을 갖춰 다른 시체표지(了/着/過) 첨가가 제약됨<br><br>
+      <b>汪昌松(2024):</b> 句法-形態接口 관점에서 가능·정태·결과보어를 포함한 "得"자 구조를 통합 분석<br><br>
+      <b>周敏莉·梁爽(2023, 安康學院學報):</b> "X成啥了" 같은 신생 이상태(異常態) 정도보어 구문 유형 고찰
+    </div>
+  </section>
+
+  <section id="t3">
+    <h2>情態補語 (정태/상태보어)</h2>
+    <div class="card">
+      <span class="tag" style="background:var(--mint)">형식</span>
+      <div class="hanzi">動詞 + 得 + (很/真/不太 등) + 形容詞(구)</div>
+      <p class="meaning" style="display:block">의미: 이미 일어난 동작에 대한 평가·묘사</p>
+    </div>
+    <p style="font-weight:700;">통사적 제약 (Goven, 2020)</p>
+    <table id="state-rules"></table>
+  </section>
+
+  <section id="t4">
+    <h2>可能補語 (가능보어)</h2>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag" style="background:var(--mint)">형식①</span>
+        <div class="hanzi">動詞 + 得/不 + 結果·方向補語</div>
+        <p class="meaning" style="display:block">聽得懂/聽不懂 — 동작·결과 실현 가능성</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--coral)">형식②</span>
+        <div class="hanzi">動詞/形容詞 + 得了/不得</div>
+        <p class="meaning" style="display:block">來得及/急不得 — 단독형, 허락·적절성 표현</p>
+      </div>
+    </div>
+    <div class="callout">
+      <b>能 vs 가능보어 부정형:</b> 不能=규칙·도리상 금지(객관적) / V不C=조건·능력상 불가능(주관적)<br>
+      我不能做完作業(하면 안 됨) vs 我做不完作業(끝낼 수 없음)
+    </div>
+    <p style="font-size:13px; color:var(--muted); font-style:italic; margin-top:10px;">把字句 제약: ×我把這本書看得完 — 가능보어는 把字句와 공존 불가</p>
+
+    <h2 style="margin-top:22px; font-size:19px;">可能補語 vs 情態補語 구별</h2>
+    <table>
+      <tr><th></th><th>可能補語</th><th>情態補語</th></tr>
+      <tr><td><b>의미</b></td><td>실현 가능성</td><td>동작에 대한 평가</td></tr>
+      <tr><td><b>판별법</b></td><td>보어 앞 "很" 넣으면 의미 변함/비문</td><td>"很" 넣어도 의미 그대로</td></tr>
+      <tr><td><b>예</b></td><td class="hanzi" style="font-size:14px;">說不清楚(설명 못함)</td><td class="hanzi" style="font-size:14px;">說得不清楚(명확하지 않게 말함)</td></tr>
+    </table>
+    <div class="callout mint">
+      <b>실제 학습자 오류 (Goven, 2020):</b> "他寫漢字寫得清楚"는 잘못된 표현 — 가능보어가 아니라 정태보어 형식인 "他寫漢字寫得很清楚"로 고쳐야 함
+    </div>
+  </section>
+
+  <section id="t5">
+    <h2>數量補語 (수량보어)</h2>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag" style="background:var(--mint)">動量補語</span>
+        <div class="hanzi">動詞 + 數詞 + 動量詞</div>
+        <p class="meaning" style="display:block">看了三遍、打了三下 — 동작의 횟수</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--coral)">時量補語</span>
+        <div class="hanzi">動詞 + 數詞 + 時量詞</div>
+        <p class="meaning" style="display:block">住了三天、等了三個月 — 지속 시간</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:22px; font-size:19px;">趨向補語 (추향보어)</h2>
+    <div class="card">
+      <span class="tag" style="background:var(--coral)">형식</span>
+      <div class="hanzi">動詞 + 趨向動詞(단순/복합) — 來/去/上/下/進/出/回/過/起/開</div>
+      <p class="meaning" style="display:block">跑出來、走進去、拿出來、站起來、笑下去</p>
+    </div>
+    <div class="callout">
+      <b>목적어 위치 규칙 (현대언어학, 2023):</b><br>
+      處所목적어는 반드시 「來/去」 앞: 走進教室來(○) / 走進來教室(✗)<br>
+      일반 사물 목적어는 복합추향보어 사이·뒤 모두 가능: 拿出一本書來 / 拿出來一本書
+    </div>
+  </section>
+
+  <section id="t6">
+    <h2>「的」「地」「得」의 차이</h2>
+    <table>
+      <tr><th>조사</th><th>기능</th><th>예문</th></tr>
+      <tr><td>的</td><td>정어(관형어) 표지 — 명사 수식</td><td class="hanzi" style="font-size:14px;">漂亮的衣服</td></tr>
+      <tr><td>地</td><td>상어(부사어) 표지 — 동사 수식</td><td class="hanzi" style="font-size:14px;">慢慢地走</td></tr>
+      <tr><td>得</td><td>보어 표지 — 정태·정도·가능보어 연결</td><td class="hanzi" style="font-size:14px;">走得很快</td></tr>
+    </table>
+    <div class="callout mint">
+      <b>학습자 오류 (羅靜怡, 鄭州大學):</b> 발음이 같아(de) 자주 혼동 — ✗你說的很快 / ✗你說地太快了 → ✓你說得很快
+    </div>
+
+    <h2 style="margin-top:22px; font-size:19px;">보어 vs 조동사(能/會/可以)</h2>
+    <table>
+      <tr><th></th><th>조동사 能/會/可以</th><th>可能補語</th></tr>
+      <tr><td><b>위치</b></td><td>동사 앞</td><td>동사 뒤</td></tr>
+      <tr><td><b>의미</b></td><td>일반적 능력·허가·가능성</td><td>구체적 결과의 실현 가능성</td></tr>
+      <tr><td><b>공존</b></td><td colspan="2">가능 — 能聽得懂(=能+聽得懂)</td></tr>
+      <tr><td><b>예</b></td><td class="hanzi" style="font-size:13px;">他能游泳(일반능력)</td><td class="hanzi" style="font-size:13px;">他游得到對岸(구체적 결과)</td></tr>
+    </table>
+  </section>
+
+  <section id="t7">
+    <h2>특수 현상과 예외</h2>
+    <table id="exception-table"></table>
+  </section>
+
+  <section id="t8">
+    <h2>퀴즈로 확인하기</h2>
+    <p class="sub">총 <span id="quiz-total"></span>문제</p>
+    <div class="quiz-box">
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div class="nav-btns">
+        <button id="quiz-restart">처음부터</button>
+        <button id="quiz-next">다음 문제 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="t9">
+    <h2>참고 학술 논문 (학위논문 제외)</h2>
+    <ul class="ref-list" id="ref-list"></ul>
+  </section>
+
+</main>
+
+<footer>본 자료는 漢語補語 관련 최신 학술지(저널) 논문을 기반으로 정리한 강의용 자료입니다.</footer>
+
+<script>
+  function showTab(id){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===id));
+    document.querySelectorAll('section').forEach(s=>s.classList.toggle('active', s.id===id));
+  }
+  document.querySelectorAll('.tab').forEach(tab=> tab.addEventListener('click', ()=> showTab(tab.dataset.tab)));
+  document.querySelectorAll('.six-box').forEach(box=> box.addEventListener('click', ()=> showTab(box.dataset.go)));
+
+  // 정태보어 통사 규칙 테이블
+  const stateRules = [
+    ["得 외 다른 성분 삽입 불가", "✗我跑步得很快 → ✓我跑得很快 / 我跑步跑得很快"],
+    ["묘사성 狀語 불가", "✗他細心地照顧得很周到 → ✓他照顧得很周到"],
+    ["목적어 있으면 동사 중복", "他說漢語說得很流利"],
+    ["동사/형용사 중첩형 불가", "✗我看看得很認真 → ✓我看得很認真"],
+  ];
+  document.getElementById('state-rules').innerHTML =
+    stateRules.map(r=>`<tr><td style="font-weight:700; width:35%;">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+  // 예외 테이블
+  const exceptions = [
+    ["死/壞/透/極의 겸용", "결과보어이자 정도보어로 쓰임 — 맥락으로 판별 (今天工作了一整天我累壞了=정도 / 弟弟弄壞了我的手機=결과)"],
+    ["光杆形容詞(단독 형용사)", "정태보어로 거의 못 쓰임 — 대구·비교문에서만 예외적으로 단독 사용 가능"],
+    ["把字句 제약", "가능보어·정태보어는 把字句의 보어 자리에 사용 불가"],
+    ["정태보어 ↔ 정도보어 혼용", "急得很(정태×) → 急得全身發抖(정태○) / 急得很(정도○)"],
+    ["지역 변이형", "말레이시아 華語의 정도보어는 粘合式(VC了)·組合式(V得C,V到C)·省略式(V到) 등 표준중국어와 다른 구조로 나타남"],
+  ];
+  document.getElementById('exception-table').innerHTML =
+    exceptions.map(r=>`<tr><td style="font-weight:700; width:30%;">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+  // 참고문헌
+  const refs = [
+    "Goven, R.M. 〈漢語「得」字情態補語句的偏誤分析〉. Jurnal Cakrawala Mandarin, Vol.4 No.2 (2020): 47-65.",
+    "Nawanan Woraditnitiwaraatorn. 〈汉泰情感心理程度表达对比〉. MANDARINABLE, Vol.3 No.2 (2024): 124-135.",
+    "宋文辉. 〈現代漢語狀態、程度補語結構中「得」的意義、性質與功能〉. 世界漢語教學, 2021年第3期: 306-322.",
+    "汪昌松. 〈句法-形態接口視域下的「得」字結構研究〉. 2024年第2期: 87-99.",
+    "周敏莉, 梁爽. 〈程度構式「X成啥了」研究〉. 安康學院學報, 2023年第4期: 107-112.",
+    "齐锦玉. 〈馬來西亞華語中的程度補語〉. 華文教學與研究, 2021年第4期: 19-24.",
+    "〈複合趨向補語中賓語位置的影響因素〉. 現代語言學, 2023, 11(7): 3077-3084.",
+    "Jufenna, M. et al. 〈漢語時量補語句式的偏誤分析〉. Jurnal Pendidikan dan Pembelajaran Khatulistiwa.",
+    "羅靜怡. 〈對外漢語教學「的」「得」「地」偏誤分析〉. 鄭州大學文學院.",
+    "申惠文. 〈基於語料庫的留學生「把」字句習得的偏誤分析〉.",
+  ];
+  document.getElementById('ref-list').innerHTML = refs.map(r=>`<li>${r}</li>`).join('');
+
+  // 퀴즈
+  const quiz = [
+    { q: "결과보어 사이에 得/不을 끼우면 어떤 보어로 바뀌는가?", opts: ["가능보어","정도보어","정태보어","수량보어"], answer: "가능보어" },
+    { q: "정태보어 형식으로 옳은 것은?", opts: ["動詞+得+形容詞","形容詞+得+很","動詞+得了/不得","動詞+數詞+動量詞"], answer: "動詞+得+形容詞" },
+    { q: "「說不清楚」와「說得不清楚」중 정태보어는?", opts: ["說不清楚","說得不清楚","둘 다 아님","둘 다 맞음"], answer: "說得不清楚" },
+    { q: "把字句의 보어 자리에 쓸 수 없는 보어는?", opts: ["可能補語","結果補語","趨向補語","數量補語"], answer: "可能補語" },
+    { q: "처소목적어가 반드시 위치해야 하는 곳은?", opts: ["來/去 앞","來/去 뒤","動詞 앞","문장 끝"], answer: "來/去 앞" },
+    { q: "「的」「地」「得」중 보어를 연결하는 조사는?", opts: ["的","地","得","了"], answer: "得" },
+    { q: "조동사 能과 가능보어의 차이로 옳은 것은?", opts: ["能은 동사 뒤에 위치한다","가능보어는 일반적 능력을 뜻한다","能은 추상적 가능성, 가능보어는 구체적 결과를 표현한다","둘은 절대 함께 쓸 수 없다"], answer: "能은 추상적 가능성, 가능보어는 구체적 결과를 표현한다" },
+    { q: "「急得很」이 어색한 이유는?", opts: ["정태보어와 정도보어를 혼용해서","발음이 어려워서","把字句라서","가능보어라서"], answer: "정태보어와 정도보어를 혼용해서" },
+  ];
+  let qIdx = 0;
+  let order = [...quiz.keys()];
+  function shuffleArr(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+  document.getElementById('quiz-total').textContent = quiz.length;
+
+  function renderQuiz(){
+    const item = quiz[order[qIdx]];
+    document.getElementById('quiz-q').textContent = `Q${qIdx+1}. ${item.q}`;
+    const optsDiv = document.getElementById('quiz-opts');
+    optsDiv.innerHTML = '';
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('quiz-feedback').className = 'quiz-feedback';
+    shuffleArr([...item.opts]).forEach(opt=>{
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.addEventListener('click', ()=>{
+        const fb = document.getElementById('quiz-feedback');
+        if(opt === item.answer){
+          btn.classList.add('correct'); fb.textContent = '정답입니다! 👏'; fb.className = 'quiz-feedback ok';
+        } else {
+          btn.classList.add('wrong'); fb.textContent = `오답이에요. 정답: ${item.answer}`; fb.className = 'quiz-feedback no';
+        }
+        optsDiv.querySelectorAll('button').forEach(b=> b.disabled = true);
+      });
+      optsDiv.appendChild(btn);
+    });
+  }
+  document.getElementById('quiz-next').addEventListener('click', ()=>{ qIdx = (qIdx+1) % quiz.length; renderQuiz(); });
+  document.getElementById('quiz-restart').addEventListener('click', ()=>{ qIdx = 0; order = shuffleArr([...quiz.keys()]); renderQuiz(); });
+  order = shuffleArr(order);
+  renderQuiz();
+</script>
+
+</body>
+</html>
